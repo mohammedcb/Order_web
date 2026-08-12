@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Aly's Dessert — Order Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF9F1; --cocoa:#2B1810; --cocoa-soft:#5B4636;
+    --saffron:#E86A17; --saffron-deep:#C1560F; --navy:#173A63;
+    --green:#0F7A3D; --green-deep:#0B5E2F; --line:#EAD9BE; --paper:#FFFDF9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--cream);color:var(--cocoa);font-family:'Montserrat',sans-serif;min-height:100vh;-webkit-text-size-adjust:100%;}
+  .wrap{max-width:600px;margin:0 auto;padding:20px 16px 60px;}
+
+  .topbar{border-bottom:3px solid var(--cocoa);padding-bottom:14px;margin-bottom:22px;position:relative;}
+  .topbar::after{content:"";position:absolute;bottom:-3px;left:0;right:0;height:3px;background:linear-gradient(90deg, var(--saffron) 0 33%, #fff 33% 66%, var(--green) 66% 100%);}
+  .brand .eyebrow{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron-deep);}
+  .brand h1{font-family:'Montserrat',sans-serif;font-weight:700;font-size:30px;margin:0;letter-spacing:-0.01em;}
+  .brand .tagline{font-size:12px;color:var(--cocoa-soft);font-style:italic;}
+
+  .offer-banner{background:linear-gradient(90deg, var(--saffron), #F2A15C 45%, #F2A15C 55%, var(--green)); border-radius:16px;padding:2px;margin-bottom:20px;}
+  .offer-inner{background:var(--paper);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .offer-text .ot-title{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:700;margin:0 0 2px;}
+  .offer-text .ot-sub{font-size:12px;color:var(--cocoa-soft);}
+  .offer-badge{font-family:'Montserrat',sans-serif;font-size:11px;text-transform:uppercase;background:var(--navy);color:var(--cream);padding:6px 12px;border-radius:999px;white-space:nowrap;}
+  .offer-badge.sold-out{background:#A13930;}
+
+  .form-shell{background:var(--paper);border:1.5px solid var(--cocoa);border-radius:18px;padding:22px 20px;box-shadow:6px 6px 0 var(--line);}
+
+  .section-label{font-family:'Montserrat',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--saffron-deep);margin:20px 0 8px;padding-bottom:6px;border-bottom:1.5px dashed var(--line);}
+  .section-label:first-child{margin-top:0;}
+  .section-label .price-tag{float:right;color:var(--navy);font-weight:700;}
+
+  .menu-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);gap:10px;}
+  .menu-item:last-child{border-bottom:none;}
+  .menu-item.disabled{opacity:.4;} .mi-stock{font-size:10px;color:#A13930;font-weight:700;margin-top:2px;}
+  .menu-item .mi-name{font-weight:600;font-size:14px;}
+  .menu-item .mi-price{color:var(--cocoa-soft);font-size:12px;font-family:'Montserrat',sans-serif;}
+  .qty-stepper{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .qty-stepper button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--cocoa);background:var(--paper);font-size:16px;cursor:pointer;color:var(--cocoa);}
+  .qty-stepper button:disabled{opacity:.3;cursor:not-allowed;}
+  .qty-stepper button:not(:disabled):active{background:var(--cocoa);color:var(--cream);}
+  .qty-stepper .qval{width:16px;text-align:center;font-family:'Montserrat',sans-serif;font-weight:700;}
+
+  label{display:block;font-family:'Montserrat',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--saffron-deep);margin-bottom:6px;margin-top:16px;}
+  input[type=text], input[type=tel], select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:9px;font-family:'Montserrat',sans-serif;font-size:16px;background:var(--cream);color:var(--cocoa);}
+  input:focus, select:focus{outline:none;border-color:var(--saffron);}
+
+  .total-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:14px;border-top:2px solid var(--cocoa);}
+  .total-row .tlabel{font-family:'Montserrat',sans-serif;font-size:12px;text-transform:uppercase;}
+  .total-row .tval{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:700;color:var(--navy);}
+
+  .submit-btn{width:100%;margin-top:18px;padding:15px;border:none;border-radius:10px;background:var(--green);color:var(--paper);font-family:'Montserrat',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;}
+  .submit-btn:active{background:var(--green-deep);}
+  .submit-btn:disabled{background:#cbbfa9;cursor:not-allowed;}
+
+  .confirm{text-align:center;padding:36px 16px;}
+  .confirm .stamp{font-family:'Montserrat',sans-serif;font-size:20px;color:var(--green);margin-bottom:8px;}
+  .confirm p{color:var(--cocoa-soft);font-size:14px;}
+  .confirm button{margin-top:16px;background:var(--paper);border:1.5px solid var(--cocoa);padding:10px 18px;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:12px;text-transform:uppercase;cursor:pointer;}
+
+  .upi-note{display:none;margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;font-size:12px;text-align:center;color:var(--cocoa-soft);}
+  .addr-note{text-align:center;font-size:11px;color:var(--cocoa-soft);margin-top:20px;line-height:1.5;}
+
+  @media(max-width:480px){ .brand h1{font-size:22px;} .form-shell{padding:16px 14px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <span class="eyebrow">Order Now</span>
+      <h1>Aly's Dessert</h1>
+      <span class="tagline">Crafted with Love, Served with Sweetness</span>
+    </div>
+  </div>
+
+  <div class="offer-banner">
+    <div class="offer-inner">
+      <div class="offer-text">
+        <p class="ot-title">🇮🇳 80 Years, 80 Rupees — Independence Day Special</p>
+        <p class="ot-sub">15th & 16th August only · Bowl Cakes &amp; Pancakes at ₹80</p>
+      </div>
+      <span class="offer-badge" id="offerBadge">Loading…</span>
+    </div>
+  </div>
+
+  <div class="form-shell" id="formShell">
+    <div id="menuList"></div>
+    <label>Your name</label>
+    <input type="text" id="custName" placeholder="e.g. Riya Sharma">
+    <label>Phone number</label>
+    <input type="tel" id="custPhone" placeholder="e.g. 98765 43210">
+    <label>Room / Flat no.</label>
+    <input type="text" id="custRoom" placeholder="e.g. B-204">
+    <label>Payment mode</label>
+    <select id="payMode">
+      <option>Cash on delivery</option>
+      <option>UPI / GPay</option>
+      <option>Already paid</option>
+    </select>
+    <div class="total-row"><span class="tlabel">Total</span><span class="tval" id="totalVal">₹0</span></div>
+    <div class="upi-note" id="upiNote">UPI payment details/QR can be added here by the client.</div>
+    <button class="submit-btn" id="submitBtn">Send order</button>
+  </div>
+  <div class="addr-note">Gulshan Colony, E/49, 4th Floor, Next to Police Quarter, Versova, Andheri West, Mumbai – 400061</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, onSnapshot, query, orderBy, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA_ZgpKwEONBz219iFCSE713nPu1bpnJug",
+  authDomain: "alys-desert.firebaseapp.com",
+  projectId: "alys-desert",
+  storageBucket: "alys-desert.firebasestorage.app",
+  messagingSenderId: "999834394416",
+  appId: "1:999834394416:web:41834966a5e01afda0f2f5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const ordersCol = collection(db, "orders");
+const settingsRef = doc(db, "settings", "menu");
+
+const OFFER_LIMIT = 20;
+
+const OFFER_BOWL = [
+  { id:'off_bowl_triple', name:'Triple Chocolate Bowl (300ml)', price:80 },
+  { id:'off_bowl_milk', name:'Milk Bowl Cake (300ml)', price:80 },
+  { id:'off_bowl_white', name:'White Bowl Cake (300ml)', price:80 },
+  { id:'off_bowl_dark', name:'Dark Bowl Cake (300ml)', price:80 },
+  { id:'off_bowl_double', name:'Double Bowl Cake — Milk & Dark (300ml)', price:80 },
+];
+const OFFER_PANCAKE = [
+  { id:'off_pc_triple', name:'Triple Chocolate Pancake (9 pcs)', price:80 },
+  { id:'off_pc_milk', name:'Milk Pancake (9 pcs)', price:80 },
+  { id:'off_pc_white', name:'White Pancake (9 pcs)', price:80 },
+  { id:'off_pc_dark', name:'Dark Pancake (9 pcs)', price:80 },
+  { id:'off_pc_double', name:'Double Pancake — Milk & Dark (9 pcs)', price:80 },
+];
+const COMBO = [
+  { id:'combo_mega', name:'Mega Combo — Triple Choc Bowl (500ml) + Chocochip Pancake Bowl', price:200 },
+];
+const REGULAR_BOWL = [
+  { id:'reg_triple', name:'Triple Chocolate (500ml)', price:150 },
+  { id:'reg_double', name:'Double Chocolate (500ml)', price:170 },
+  { id:'reg_choc', name:'Chocolate (500ml)', price:130 },
+  { id:'reg_white', name:'White Chocolate (500ml)', price:170 },
+  { id:'reg_dark', name:'Dark Chocolate (500ml)', price:140 },
+  { id:'reg_kitkat', name:'KitKat (500ml)', price:170 },
+  { id:'reg_biscoff', name:'Biscoff (500ml)', price:200 },
+  { id:'reg_biscoffk', name:'Biscoff Kunafa (500ml)', price:230 },
+  { id:'reg_pista', name:'Pistachio (500ml)', price:200 },
+  { id:'reg_pistak', name:'Pistachio Kunafa (500ml)', price:230 },
+  { id:'reg_crunch', name:'Choco Crunch (500ml)', price:200 },
+];
+
+const OFFER_IDS = new Set([...OFFER_BOWL, ...OFFER_PANCAKE].map(m => m.id));
+const ALL_ITEMS = [...OFFER_BOWL, ...OFFER_PANCAKE, ...COMBO, ...REGULAR_BOWL];
+
+let qty = {};
+ALL_ITEMS.forEach(m => qty[m.id] = 0);
+let offerSlotsUsed = 0;
+let offerSoldOut = false;
+let outOfStock = new Set();
+
+function section(title, priceTag, items, disabled){
+  return `<div class="section-label">${title}${priceTag ? `<span class="price-tag">${priceTag}</span>` : ''}</div>` +
+    items.map(m => `
+      <div class="menu-item ${disabled ? 'disabled' : ''}">
+        <div><div class="mi-name">${m.name}</div><div class="mi-price">₹${m.price}</div></div>
+        <div class="qty-stepper">
+          <button data-id="${m.id}" data-d="-1" ${unavailable ? 'disabled' : ''}>−</button>
+          <span class="qval" id="q-${m.id}">${qty[m.id]}</span>
+          <button data-id="${m.id}" data-d="1" ${unavailable ? 'disabled' : ''}>+</button>
+        </div>
+      </div>`).join('');
+}
+
+function renderMenu(){
+  const el = document.getElementById('menuList');
+  el.innerHTML =
+    section('🎉 Independence Day — Bowl Cakes', '₹80 each', OFFER_BOWL, offerSoldOut) +
+    section('🎉 Independence Day — Pancakes', '₹80 each', OFFER_PANCAKE, offerSoldOut) +
+    section('Mega Combo', '₹200', COMBO, false) +
+    section('Bowl Cake — Regular (500ml)', null, REGULAR_BOWL, false);
+
+  el.querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => {
+      const id = b.dataset.id, d = parseInt(b.dataset.d);
+      qty[id] = Math.max(0, qty[id] + d);
+      document.getElementById('q-'+id).textContent = qty[id];
+      updateTotal();
+    });
+  });
+
+  const badge = document.getElementById('offerBadge');
+  if(offerSoldOut){ badge.textContent = 'Offer sold out'; badge.classList.add('sold-out'); }
+  else { badge.textContent = (OFFER_LIMIT - offerSlotsUsed) + ' offer slots left'; badge.classList.remove('sold-out'); }
+}
+
+function updateTotal(){
+  let total = 0;
+  ALL_ITEMS.forEach(m => total += qty[m.id]*m.price);
+  document.getElementById('totalVal').textContent = '₹'+total;
+}
+
+renderMenu();
+
+const q = query(ordersCol, orderBy("time", "desc"));
+onSnapshot(settingsRef, snap => {
+  outOfStock = new Set((snap.exists() && snap.data().outOfStock) || []);
+  renderMenu();
+});
+onSnapshot(q, (snapshot) => {
+  const orders = snapshot.docs.map(d => d.data());
+  offerSlotsUsed = orders.filter(o => o.hasOffer && o.status === 'new').length;
+  offerSoldOut = offerSlotsUsed >= OFFER_LIMIT;
+  renderMenu();
+});
+
+function cleanPhone(raw){
+  let digits = raw.replace(/\D/g, '');
+  if(digits.length === 10) digits = '91' + digits;
+  return digits;
+}
+
+async function submitOrder(){
+  const name = document.getElementById('custName').value.trim();
+  const phoneRaw = document.getElementById('custPhone').value.trim();
+  const room = document.getElementById('custRoom').value.trim();
+  const pay = document.getElementById('payMode').value;
+  const items = ALL_ITEMS.filter(m => qty[m.id] > 0).map(m => ({name:m.name, qty:qty[m.id], price:m.price, offer:OFFER_IDS.has(m.id)}));
+
+  if(!name || !room){ alert('Please fill in name and room number.'); return; }
+  if(!phoneRaw || phoneRaw.replace(/\D/g,'').length < 10){ alert('Please enter a valid phone number.'); return; }
+  if(items.length === 0){ alert('Please select at least one item.'); return; }
+
+  const total = items.reduce((s,i)=>s+i.qty*i.price,0);
+  const hasOffer = items.some(i => i.offer);
+  const phone = cleanPhone(phoneRaw);
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Sending...';
+
+  if(hasOffer && offerSoldOut){
+    alert('Sorry, the 20 offer slots just got claimed! Please remove the ₹80 items and resubmit.');
+    btn.disabled = false; btn.textContent = 'Send order';
+    return;
+  }
+
+  const id = 'ord_' + Date.now() + '_' + Math.floor(Math.random()*1000);
+  const previousOrders = []; // live loyalty count is resolved by phone query data in kitchen
+  const order = { id, name, phone, room, items, total, pay, hasOffer, status:'new',
+    paymentStatus: pay === 'Already paid' ? 'paid' : (pay === 'Cash on delivery' ? 'COD' : 'pending'),
+    loyaltyCount: 1, editableUntil: Date.now() + 10*60*1000, time:new Date().toISOString() };
+
+  try{
+    await setDoc(doc(db, "orders", id), order);
+    showConfirm(order);
+  }catch(e){
+    alert('Could not send order — check your internet connection and try again.');
+    btn.disabled = false; btn.textContent = 'Send order';
+  }
+}
+
+function showConfirm(order){
+  document.getElementById('formShell').innerHTML = `
+    <div class="confirm">
+      <div class="stamp">✓ Order received</div>
+      <p>Thanks ${order.name}! Your order for room ${order.room} has been sent straight to the kitchen.</p>
+      <button id="newOrderBtn">Place another order</button>
+    </div>`;
+  document.getElementById('newOrderBtn').addEventListener('click', () => location.reload());
+  document.getElementById('editOrderBtn').addEventListener('click', () => {
+    if(Date.now() > order.editableUntil){ alert('The 10-minute edit window has ended.'); return; }
+    sessionStorage.setItem('editOrderId', order.id);
+    alert('Edit mode can be completed by reopening the order form before the 10-minute window ends.');
+    location.reload();
+  });
+}
+document.getElementById('payMode').addEventListener('change', e => {
+  document.getElementById('upiNote').style.display = e.target.value === 'UPI / GPay' ? 'block' : 'none';
+});
+document.getElementById('submitBtn').addEventListener('click', submitOrder);
+</script>
+</body>
+</html>
