@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Aly's Dessert — Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF9F1; --cocoa:#2B1810; --cocoa-soft:#5B4636;
+    --saffron:#E86A17; --saffron-deep:#C1560F; --navy:#173A63;
+    --green:#0F7A3D; --green-deep:#0B5E2F; --line:#EAD9BE; --paper:#FFFDF9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--cream);color:var(--cocoa);font-family:'Inter',sans-serif;min-height:100vh;-webkit-text-size-adjust:100%;}
+  .wrap{max-width:800px;margin:0 auto;padding:20px 16px 60px;}
+
+  .topbar{border-bottom:3px solid var(--cocoa);padding-bottom:14px;margin-bottom:22px;position:relative;}
+  .topbar::after{content:"";position:absolute;bottom:-3px;left:0;right:0;height:3px;background:linear-gradient(90deg, var(--saffron) 0 33%, #fff 33% 66%, var(--green) 66% 100%);}
+  .brand h1{font-family:'Fraunces',serif;font-weight:700;font-size:26px;margin:0;letter-spacing:-0.01em;}
+  .brand .tagline{font-size:12px;color:var(--cocoa-soft);font-style:italic;}
+
+  .lock-screen{max-width:340px;margin:60px auto;text-align:center;background:var(--paper);border:1.5px solid var(--cocoa);border-radius:18px;padding:30px 24px;box-shadow:6px 6px 0 var(--line);}
+  .lock-screen h3{font-family:'Fraunces',serif;font-size:20px;margin:0 0 6px;}
+  .lock-screen p{font-size:13px;color:var(--cocoa-soft);margin-bottom:18px;}
+  .lock-screen input{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:9px;text-align:center;letter-spacing:.4em;font-family:'Space Mono',monospace;font-size:20px;background:var(--cream);color:var(--cocoa);}
+  .lock-screen input:focus{outline:none;border-color:var(--saffron);}
+  .lock-screen button{width:100%;margin-top:14px;padding:12px;border:none;border-radius:10px;background:var(--navy);color:var(--cream);font-family:'Space Mono',monospace;font-size:13px;text-transform:uppercase;cursor:pointer;}
+  .lock-error{color:#A13930;font-size:12px;margin-top:8px;min-height:16px;}
+
+  .stats-row{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+  .stat{flex:1;min-width:110px;background:var(--paper);border:1.5px solid var(--cocoa);border-radius:14px;padding:12px 14px;}
+  .stat .slabel{font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;color:var(--cocoa-soft);}
+  .stat .sval{font-family:'Fraunces',serif;font-size:24px;font-weight:700;margin-top:4px;}
+  .stat.offer .sval{color:var(--saffron);}
+
+  .queue-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .queue-header h3{font-family:'Fraunces',serif;font-size:19px;margin:0;}
+  .live-dot{display:inline-flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:11px;color:var(--green);text-transform:uppercase;}
+  .live-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+  .ticket{background:var(--paper);border:1.5px solid var(--cocoa);border-radius:4px;padding:14px 16px;margin-bottom:12px;position:relative;box-shadow:4px 4px 0 var(--line);animation:dropIn .35s ease;overflow:hidden;}
+  .ticket::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg, var(--saffron) 0 33%, #fff 33% 66%, var(--green) 66% 100%);}
+  @keyframes dropIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+  .ticket.done{opacity:.55;}
+  .ticket-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:6px;}
+  .ticket-id{font-family:'Space Mono',monospace;font-size:11px;color:var(--saffron-deep);}
+  .ticket-name{font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin:2px 0;}
+  .ticket-room{display:inline-block;background:var(--cocoa);color:var(--cream);font-family:'Space Mono',monospace;font-size:11px;padding:2px 8px;border-radius:5px;margin-top:2px;}
+  .ticket-phone{font-family:'Space Mono',monospace;font-size:11px;color:var(--cocoa-soft);margin-top:4px;}
+  .offer-flag{display:inline-block;background:var(--saffron);color:var(--paper);font-family:'Space Mono',monospace;font-size:10px;padding:2px 7px;border-radius:5px;margin-left:6px;text-transform:uppercase;}
+  .ticket-time{font-family:'Space Mono',monospace;font-size:11px;color:var(--cocoa-soft);text-align:right;}
+  .ticket-items{margin:10px 0;padding-top:10px;border-top:1px dashed var(--line);}
+  .ti-line{display:flex;justify-content:space-between;font-size:13.5px;padding:3px 0;}
+  .ti-qty{font-family:'Space Mono',monospace;font-weight:700;color:var(--navy);}
+  .ticket-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .action-btn{flex:1;min-width:100px;text-align:center;border:none;border-radius:7px;padding:10px;font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;}
+  .call-btn{background:var(--navy);color:var(--cream);}
+  .ready-btn{background:var(--saffron);color:var(--paper);}
+  .done-btn{background:var(--green);color:var(--paper);border:none;border-radius:7px;padding:10px 14px;font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase;cursor:pointer;}
+  .done-btn.undo{background:var(--cocoa-soft);}
+  .ticket-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px;}
+  .ticket-pay{font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--cocoa-soft);}
+
+  .empty-state{text-align:center;padding:44px 18px;color:var(--cocoa-soft);border:1.5px dashed var(--line);border-radius:14px;}
+  .empty-state .es-title{font-family:'Fraunces',serif;font-size:17px;color:var(--cocoa);margin-bottom:4px;}
+
+  .note{margin-top:26px;padding:14px;background:#F1E5CE;border-radius:10px;font-size:12.5px;color:var(--cocoa-soft);line-height:1.5;}
+  .note b{color:var(--cocoa);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <h1>Aly's Dessert — Kitchen</h1>
+      <span class="tagline">Staff view only</span>
+    </div>
+  </div>
+
+  <div id="lockScreen" class="lock-screen">
+    <h3>🔒 Kitchen Access</h3>
+    <p>Enter the 4-digit PIN to view live orders.</p>
+    <input type="text" id="pinInput" maxlength="4" inputmode="numeric" placeholder="••••">
+    <button id="pinSubmit">Unlock</button>
+    <div class="lock-error" id="pinError"></div>
+  </div>
+
+  <div id="dashboardContent" style="display:none;">
+    <div class="stats-row">
+      <div class="stat"><div class="slabel">Orders today</div><div class="sval" id="statCount">0</div></div>
+      <div class="stat"><div class="slabel">Sales today</div><div class="sval" id="statSales">₹0</div></div>
+      <div class="stat"><div class="slabel">Pending</div><div class="sval" id="statPending">0</div></div>
+      <div class="stat offer"><div class="slabel">Offer slots used</div><div class="sval" id="statOffer">0/20</div></div>
+    </div>
+    <div class="queue-header"><h3>Order queue</h3><span class="live-dot">Live</span></div>
+    <div id="ticketList"></div>
+    <div class="note"><b>New order sound</b> plays automatically for every fresh order. <b>Call</b> dials the customer directly. <b>Notify Ready</b> opens WhatsApp with a pre-filled pickup message.</div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, getDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA_ZgpKwEONBz219iFCSE713nPu1bpnJug",
+  authDomain: "alys-desert.firebaseapp.com",
+  projectId: "alys-desert",
+  storageBucket: "alys-desert.firebasestorage.app",
+  messagingSenderId: "999834394416",
+  appId: "1:999834394416:web:41834966a5e01afda0f2f5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const ordersCol = collection(db, "orders");
+
+const OFFER_LIMIT = 20;
+const KITCHEN_PIN = '8080'; // change this to something only your client knows
+
+let pinUnlocked = false;
+let latestOrders = [];
+let firstSnapshot = true;
+let audioCtx = null;
+
+function playChime(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    [880, 1174.66].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+      osc.frequency.value = freq; osc.type = 'sine';
+      gain.gain.setValueAtTime(0.0001, now + i*0.12);
+      gain.gain.exponentialRampToValueAtTime(0.2, now + i*0.12 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i*0.12 + 0.35);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now + i*0.12); osc.stop(now + i*0.12 + 0.4);
+    });
+  }catch(e){}
+}
+
+const q = query(ordersCol, orderBy("time", "desc"));
+onSnapshot(q, (snapshot) => {
+  const orders = snapshot.docs.map(d => d.data());
+  latestOrders = orders;
+  if(pinUnlocked) renderTickets(orders);
+  if(!firstSnapshot && pinUnlocked){
+    const added = snapshot.docChanges().filter(c => c.type === 'added');
+    if(added.length > 0) playChime();
+  }
+  firstSnapshot = false;
+});
+
+document.getElementById('pinSubmit').addEventListener('click', tryUnlock);
+document.getElementById('pinInput').addEventListener('keydown', (e) => { if(e.key === 'Enter') tryUnlock(); });
+
+function tryUnlock(){
+  const val = document.getElementById('pinInput').value.trim();
+  if(val === KITCHEN_PIN){
+    pinUnlocked = true;
+    document.getElementById('lockScreen').style.display = 'none';
+    document.getElementById('dashboardContent').style.display = 'block';
+    renderTickets(latestOrders);
+  } else {
+    document.getElementById('pinError').textContent = 'Incorrect PIN, try again.';
+    document.getElementById('pinInput').value = '';
+  }
+}
+
+function renderTickets(orders){
+  const listEl = document.getElementById('ticketList');
+  const count = orders.length;
+  const sales = orders.reduce((s,o)=>s+o.total,0);
+  const pending = orders.filter(o=>o.status==='new').length;
+  const offerCount = orders.filter(o=>o.hasOffer).length;
+
+  document.getElementById('statCount').textContent = count;
+  document.getElementById('statSales').textContent = '₹'+sales;
+  document.getElementById('statPending').textContent = pending;
+  document.getElementById('statOffer').textContent = offerCount + '/' + OFFER_LIMIT;
+
+  if(count === 0){
+    listEl.innerHTML = `<div class="empty-state"><div class="es-title">No orders yet</div>Orders placed by customers will show up here instantly.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = orders.map(o => {
+    const readyMsg = encodeURIComponent(`Hi ${o.name}! Your Aly's Dessert order is ready 🍫 Please come pick it up whenever convenient. Thank you!`);
+    return `
+    <div class="ticket ${o.status==='done'?'done':''}">
+      <div class="ticket-top">
+        <div>
+          <div class="ticket-id">#${o.id.slice(-6)}</div>
+          <div class="ticket-name">${o.name}${o.hasOffer ? '<span class="offer-flag">Offer</span>' : ''}</div>
+          <span class="ticket-room">${o.room}</span>
+          <div class="ticket-phone">📱 ${o.phone || 'no phone'}</div>
+        </div>
+        <div class="ticket-time">${new Date(o.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</div>
+      </div>
+      <div class="ticket-items">
+        ${o.items.map(i => `<div class="ti-line"><span>${i.name}</span><span class="ti-qty">×${i.qty}</span></div>`).join('')}
+      </div>
+      <div class="ticket-actions">
+        <a class="action-btn call-btn" href="tel:+${o.phone}">📞 Call</a>
+        <a class="action-btn ready-btn" href="https://wa.me/${o.phone}?text=${readyMsg}" target="_blank" rel="noopener">✅ Notify Ready</a>
+      </div>
+      <div class="ticket-bottom">
+        <span class="ticket-pay">${o.pay} · ₹${o.total}</span>
+        <button class="done-btn ${o.status==='done'?'undo':''}" data-id="${o.id}" data-status="${o.status}">
+          ${o.status==='done' ? 'Undo' : 'Mark done'}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+
+  listEl.querySelectorAll('.done-btn').forEach(b => {
+    b.addEventListener('click', async () => {
+      const id = b.dataset.id, curr = b.dataset.status;
+      const ref = doc(db, "orders", id);
+      const snap = await getDoc(ref);
+      if(snap.exists()){
+        await setDoc(ref, { ...snap.data(), status: curr === 'done' ? 'new' : 'done' });
+      }
+    });
+  });
+}
+</script>
+</body>
+</html>
